@@ -225,7 +225,7 @@ __marimo__/
 # ==========================================
 
 # Song lyrics and datasets
-data/raw/
+data/raw/**/*.txt
 data/processed/
 
 # Trained models and checkpoints

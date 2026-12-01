@@ -5,7 +5,8 @@ numpy
 # NLP and machine learning
 scikit-learn
 nltk
-sentence-transformers
+torch
+transformers
 
 # Visualization
 matplotlib

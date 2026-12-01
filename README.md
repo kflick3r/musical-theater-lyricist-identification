@@ -142,12 +142,74 @@ Future research could explore:
 - Hugging Face Transformers
 - Matplotlib
 
+## Getting Started
+
+### Installation
+
+Clone or download this repository and navigate to the project directory.
+
+Create a Python virtual environment:
+
+```bash
+python -m venv .venv
+```
+
+Activate the virtual environment (Windows PowerShell):
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+Install the required dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+### Running the Project
+
+Open the notebooks using Jupyter Notebook or VS Code with the configured Python environment.
+
+Run the notebooks in the following order:
+
+1. `notebooks/data_collection_and_exploration.ipynb` — Dataset construction, preprocessing, validation, and exploratory data analysis.
+2. `notebooks/modeling_and_evaluation.ipynb` — Feature extraction, model training, evaluation, and comparison of TF-IDF and pretrained BERT embeddings.
+
+Pretrained BERT model weights are downloaded automatically from Hugging Face when first used. An internet connection is required for the initial download.
+
 ## Repository Layout
 
-- `docs/`: Project proposal, related work, reports, and presentation materials
-- `data/`: Dataset documentation and metadata
-- `notebooks/`: Data collection, exploration, preprocessing, and modeling
-- `results/`: Model evaluation results and visualizations
+```text
+musical-theater-lyricist-identification/
+├── data/
+│   ├── raw/
+│   └── embeddings/
+├── docs/
+├── notebooks/
+│   ├── data_collection_and_exploration.ipynb
+│   └── modeling_and_evaluation.ipynb
+├── results/
+├── requirements.txt
+├── README.md
+└── .gitignore
+```
+
+- `data/raw/`: Song inventory CSVs containing metadata and lyric source information.
+- `data/embeddings/`: Saved pretrained BERT embeddings used for classification.
+- `docs/`: Project proposal, reports, and presentation materials.
+- `notebooks/`: Dataset construction, preprocessing, exploratory data analysis, modeling, and evaluation.
+- `results/`: Model evaluation results and visualizations.
+- `requirements.txt`: Python dependencies required to run the project.
+
+### Dataset Availability
+
+Due to copyright considerations, the raw and processed song lyrics are not distributed with this repository.
+
+The repository includes song inventory CSVs containing metadata and source information, along with the saved BERT embeddings used in the experiments.
+
+Full reproduction of the experiments requires obtaining the original lyrics from the documented sources and organizing them within `data/raw/` by lyricist and musical, using the song IDs as filenames. Cleaned lyrics are stored locally in `data/processed/` using the same organizational structure.
+
+The saved notebook outputs and evaluation results are provided for reference.
 
 ## Project Status
 
