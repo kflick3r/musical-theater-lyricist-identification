@@ -6,7 +6,7 @@ This project combines my background in music with natural language processing to
 
 ## Project Presentation
 
-[Watch the Final Project Presentation](YOUR_VIDEO_URL)
+[Watch the Final Project Presentation](https://youtu.be/UjBRC-NwSEM)
 
 An approximately 12-minute presentation covering the research motivation, dataset construction, methodology, experimental results, limitations, and future research directions.
 
