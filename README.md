@@ -6,7 +6,9 @@ This project combines my background in music with natural language processing to
 
 ## Project Presentation
 
-[Watch the Final Project Presentation](https://youtu.be/UjBRC-NwSEM)
+[![Watch the Final Project Presentation](https://img.youtube.com/vi/UjBRC-NwSEM/maxresdefault.jpg)](https://youtu.be/UjBRC-NwSEM)
+
+[Watch the Final Project Presentation on YouTube](https://youtu.be/UjBRC-NwSEM)
 
 An approximately 12-minute presentation covering the research motivation, dataset construction, methodology, experimental results, limitations, and future research directions.
 
@@ -94,6 +96,12 @@ Both evaluation strategies used 246 training songs and 69 testing songs. Identic
 | BERT + Logistic Regression | Held-out musical | **65.22%** | **0.6694** |
 
 Models were evaluated using accuracy, precision, recall, F1-scores, and confusion matrices.
+
+<p align="center">
+  <img src="results/model_performance_comparison.png"
+       alt="Model Accuracy Comparison"
+       width="700">
+</p>
 
 ### Key Findings
 
