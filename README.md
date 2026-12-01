@@ -1,42 +1,148 @@
 # Identifying Musical Theater Lyricists Using NLP and Stylometry
 
-My NLP final project exploring whether text classifiers can identify musical theater lyricists based on their song lyrics and generalize to songs from musicals not included in training.
+An NLP research project investigating whether text classifiers can identify musical theater lyricists based on their song lyrics and generalize to songs from musicals not included in training.
+
+This project combines my background in music with natural language processing to explore computational authorship attribution and the relationship between writing style, vocabulary, and contextual language representations.
+
+## Project Presentation
+
+[Watch the Final Project Presentation](YOUR_VIDEO_URL)
+
+An approximately 12-minute presentation covering the research motivation, dataset construction, methodology, experimental results, limitations, and future research directions.
 
 ## Research Questions
 
-1. How does TF-IDF with Logistic Regression compare to pretrained Transformer embeddings with Logistic Regression?
-2. Can the models recognize a lyricist's writing style across different musicals, or are they mostly learning vocabulary and themes from specific shows?
+1. Can NLP models accurately identify a lyricist using song lyrics alone?
+2. How do TF-IDF and pretrained BERT embeddings compare?
+3. Can these models generalize to previously unseen musicals?
 
-## Lyricists
+## Dataset
+
+A custom dataset of musical theater song lyrics was manually collected, cleaned, and organized by lyricist, musical, and song.
+
+| Dataset Characteristic | Value |
+|---|---:|
+| Lyricists | 4 |
+| Musicals | 16 |
+| Songs | 315 |
+| Total words | 84,010 |
+| Average words per song | 266.7 |
+
+### Lyricists
 
 - Oscar Hammerstein II
 - Stephen Sondheim
 - Stephen Schwartz
 - Jason Robert Brown
 
-## Planned Approaches
+### Data Collection and Preprocessing
 
-- **Model 1:** TF-IDF + Logistic Regression
-- **Model 2:** Pretrained Transformer embeddings + Logistic Regression
-- **Optional:** Fine-tune a pretrained Transformer model, such as BERT, if time and data allow.
+Lyrics were collected from multiple online sources and manually reviewed to ensure consistency.
 
-## Planned Evaluation
+Preprocessing included:
 
-Compare accuracy, precision, recall, F1-scores, and confusion matrices using two testing approaches:
+- Removing spoken dialogue, stage directions, and character labels.
+- Removing unnecessary whitespace and formatting.
+- Preserving repeated lyrics as potential stylistic features.
+- Verifying lyricist attribution.
+- Checking for missing, empty, and duplicate songs.
 
-- **Random song-level split:** Randomly divide songs into training and testing sets.
-- **Held-out-musical split:** Test on songs from musicals not included in training.
+## Methodology
 
-I'll also examine which lyricists the models confuse most often and possible reasons for those mistakes.
+Two text representation approaches were compared using Logistic Regression as the classification algorithm.
+
+### Model 1: TF-IDF + Logistic Regression
+
+A traditional NLP approach using term frequency-inverse document frequency (TF-IDF) to represent songs through weighted lexical features.
+
+### Model 2: Pretrained BERT Embeddings + Logistic Regression
+
+A Transformer-based approach using `bert-base-uncased` to generate fixed, 768-dimensional contextual embeddings for each song.
+
+Songs exceeding BERT's input length limit were divided into chunks. Chunk embeddings were combined using token-count-weighted averaging to produce a single representation for each song.
+
+BERT was used as a pretrained feature extractor without fine-tuning.
+
+## Experimental Design
+
+Both models were evaluated using two different splitting strategies to investigate the impact of musical-specific vocabulary and themes on classification performance.
+
+### Random Song-Level Split
+
+Songs were randomly divided into training and testing sets. Songs from the same musical could appear in both partitions.
+
+### Held-Out-Musical Split
+
+One musical from each lyricist was excluded from training and reserved for testing.
+
+The held-out musicals were:
+
+- Oscar Hammerstein II — *South Pacific*
+- Stephen Sondheim — *Follies*
+- Stephen Schwartz — *The Queen of Versailles*
+- Jason Robert Brown — *The Last Five Years*
+
+Both evaluation strategies used 246 training songs and 69 testing songs. Identical partitions were used across feature representations within each splitting strategy to support a controlled comparison.
+
+## Results
+
+| Model | Evaluation Strategy | Accuracy | Macro F1 |
+|---|---|---:|---:|
+| TF-IDF + Logistic Regression | Random song-level | 69.57% | 0.7020 |
+| BERT + Logistic Regression | Random song-level | **89.86%** | **0.9025** |
+| TF-IDF + Logistic Regression | Held-out musical | 44.93% | 0.3768 |
+| BERT + Logistic Regression | Held-out musical | **65.22%** | **0.6694** |
+
+Models were evaluated using accuracy, precision, recall, F1-scores, and confusion matrices.
+
+### Key Findings
+
+- Pretrained BERT embeddings outperformed TF-IDF under both evaluation strategies by approximately 20 percentage points.
+- Both approaches experienced a 24.64-percentage-point decrease in accuracy when evaluated on unseen musicals.
+- Random song-level evaluation may overestimate a model's ability to generalize across musicals.
+- Contextual embeddings improved lyricist classification without requiring Transformer fine-tuning.
+- Neither representation fully resolved the challenge of cross-musical generalization.
+
+These findings suggest that musical-specific characteristics may contribute substantially to classification performance, highlighting the importance of evaluation strategies that account for relationships between documents.
+
+## Limitations and Future Work
+
+Although the results demonstrate the potential of NLP for musical theater authorship attribution, several limitations remain:
+
+- Relatively small dataset with only four lyricists.
+- Limited number of independent musicals.
+- Evaluation using a single combination of held-out musicals.
+- Potential influence of musical-specific themes, characters, and vocabulary.
+- Limited contextual relationships across BERT input chunks.
+
+Future research could explore:
+
+- Expanding the dataset to include additional musicals and lyricists.
+- Group-based cross-validation across musicals.
+- Explicit stylometric features, such as rhyme, syntax, and function word usage.
+- Fine-tuning pretrained Transformer models.
+- Alternative document embedding and chunk aggregation strategies.
+
+## Technologies Used
+
+- Python
+- Jupyter Notebook
+- pandas
+- NumPy
+- scikit-learn
+- PyTorch
+- Hugging Face Transformers
+- Matplotlib
 
 ## Repository Layout
 
-- `docs/`: Project proposal and reports
-- `data/`: Dataset documentation
-- `notebooks/`: Data exploration and experiments
-- `src/`: Python scripts
-- `results/`: Model evaluation results
+- `docs/`: Project proposal, related work, reports, and presentation materials
+- `data/`: Dataset documentation and metadata
+- `notebooks/`: Data collection, exploration, preprocessing, and modeling
+- `results/`: Model evaluation results and visualizations
 
 ## Project Status
 
-Project proposal completed. Next steps include finding suitable lyric datasets, verifying lyricist credits, and preparing the data for classification.
+**Completed — Fall 2026**
+
+Developed as a final research project for a Natural Language Processing course at the University of Colorado Boulder.

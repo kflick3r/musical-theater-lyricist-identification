@@ -7854,7 +7854,7 @@ a.anchor-link {
 </tr>
 <tr>
 <td></td>
-<td>Assassins</td>
+<td>A Little Night Music</td>
 <td>Candidate</td>
 </tr>
 <tr>
@@ -7869,7 +7869,7 @@ a.anchor-link {
 </tr>
 <tr>
 <td></td>
-<td>The Baker's Wife</td>
+<td>The Queen of Versailles</td>
 <td>Candidate</td>
 </tr>
 <tr>
@@ -7884,7 +7884,7 @@ a.anchor-link {
 </tr>
 <tr>
 <td></td>
-<td>Schikaneder</td>
+<td>Rags</td>
 <td>Candidate</td>
 </tr>
 <tr>
@@ -7919,7 +7919,7 @@ a.anchor-link {
 </tr>
 <tr>
 <td><strong>Oscar Hammerstein II</strong></td>
-<td>Show Boat</td>
+<td>Me And Juliet</td>
 <td>Candidate</td>
 </tr>
 <tr>
@@ -8024,7 +8024,7 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<div class="highlight hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">IPython.display</span><span class="w"> </span><span class="kn">import</span> <span class="n">display</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
@@ -8089,7 +8089,7 @@ Missing lyric files: 0
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">records</span> <span class="o">=</span> <span class="p">[]</span>
+<div class="highlight hl-python"><pre><span></span><span class="n">records</span> <span class="o">=</span> <span class="p">[]</span>
 <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">included</span><span class="o">.</span><span class="n">iterrows</span><span class="p">():</span>
     <span class="n">song_id</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s1">'song_id'</span><span class="p">])</span>
     <span class="k">if</span> <span class="n">song_id</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">file_map</span><span class="p">:</span>
@@ -8218,7 +8218,7 @@ Longest song: 737
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">musical_stats</span> <span class="o">=</span> <span class="p">(</span>
+<div class="highlight hl-python"><pre><span></span><span class="n">musical_stats</span> <span class="o">=</span> <span class="p">(</span>
     <span class="n">stats_df</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s1">'lyricist'</span><span class="p">,</span> <span class="s1">'musical'</span><span class="p">])</span>
     <span class="o">.</span><span class="n">agg</span><span class="p">(</span><span class="n">song_count</span><span class="o">=</span><span class="p">(</span><span class="s1">'song_id'</span><span class="p">,</span> <span class="s1">'count'</span><span class="p">),</span>
          <span class="n">total_words</span><span class="o">=</span><span class="p">(</span><span class="s1">'word_count'</span><span class="p">,</span> <span class="s1">'sum'</span><span class="p">),</span>
@@ -8322,7 +8322,7 @@ Longest song: 737
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">short_songs</span> <span class="o">=</span> <span class="n">stats_df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">stats_df</span><span class="p">[</span><span class="s1">'word_count'</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">100</span><span class="p">,</span>
+<div class="highlight hl-python"><pre><span></span><span class="n">short_songs</span> <span class="o">=</span> <span class="n">stats_df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">stats_df</span><span class="p">[</span><span class="s1">'word_count'</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">100</span><span class="p">,</span>
                                 <span class="p">[</span><span class="s1">'song_id'</span><span class="p">,</span> <span class="s1">'musical'</span><span class="p">,</span> <span class="s1">'word_count'</span><span class="p">,</span> <span class="s1">'unique_words'</span><span class="p">]]</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s1">'word_count'</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s1">'Songs with fewer than 100 words:'</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">short_songs</span><span class="p">))</span>
 <span class="n">display</span><span class="p">(</span><span class="n">short_songs</span><span class="p">)</span>
