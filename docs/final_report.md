@@ -5,7 +5,8 @@ CSPB 4830 – Natural Language Processing
 *University of Colorado Boulder*  
 *December 1, 2026*
 
-**Project Repository:** [GitHub – Musical Theater Lyricist Identification](https://github.com/kflick3r/musical-theater-lyricist-identification)
+**Project Repository:** [GitHub – Musical Theater Lyricist Identification](https://github.com/kflick3r/musical-theater-lyricist-identification)  
+(https://github.com/kflick3r/musical-theater-lyricist-identification)
 
 ## Abstract
 
@@ -47,7 +48,9 @@ I manually collected lyrics from AllMusicals, Genius, and official musical theat
 | Stephen Sondheim | 4 | 79 | Follies | 17 |
 | **Total** | **16** | **315** | **4 musicals** | **69** |
 
-*Table 1. Dataset composition and musicals reserved for held-out evaluation.*
+*Table 1. Dataset composition and musicals reserved for held-out evaluation.*  
+
+  
 
 Each song was assigned a unique identifier and organized by lyricist and musical. Inventory CSV files document song titles, production years, and lyric sources.
 
@@ -119,7 +122,9 @@ I evaluated performance using accuracy, precision, recall, F1-score, and confusi
 | TF-IDF | Held-out musical | 44.93% | 0.3768 |
 | BERT | Held-out musical | **65.22%** | **0.6694** |
 
-*Table 2. Classification performance across all four experiments.*
+*Table 2. Classification performance across all four experiments.*  
+
+  
 
 BERT outperformed TF-IDF in both accuracy and macro F1. Interestingly, BERT correctly classified 14 more songs than TF-IDF under both splits, which was an improvement of 20.29 percentage points.
 
@@ -129,7 +134,9 @@ Both approaches also correctly classified 17 fewer songs under held-out-musical 
 
 ![Confusion Matrix Comparison](../results/combined_confusion_matrices.png)
 
-*Figure 1. Confusion matrices across all four experiments.*
+*Figure 1. Confusion matrices across all four experiments.*  
+
+  
 
 Under the random song-level split, TF-IDF frequently misclassified songs from other lyricists as Stephen Schwartz. BERT reduced these errors.
 
@@ -163,7 +170,9 @@ I then calculated cosine similarity between their BERT embeddings and those of a
 | The Ballad of the Timeshare King | King of the World | 0.8820 | 12/64 |
 | Each and Every Day | Christmas Lullaby | 0.8702 | 18/64 |
 
-*Table 3. Cosine similarity of song comparisons identified before calculating similarity scores.*
+*Table 3. Cosine similarity of song comparisons identified before calculating similarity scores.*  
+
+  
 
 All three Brown songs I identified ranked within the top 30% of Brown's training songs for their respective comparisons. Several of the higher-ranking matches also made sense to me.
 
@@ -189,7 +198,9 @@ I wanted to see whether this pattern extended beyond the three songs I selected.
 | Stephen Sondheim | 0 | 1 | 1 |
 | **Total** | **9** | **14** | **23** |
 
-*Table 4. Classifier predictions compared with the lyricist of each song's closest match among Brown and Schwartz training songs.*
+*Table 4. Classifier predictions compared with the lyricist of each song's closest match among Brown and Schwartz training songs.*  
+
+  
 
 Eight of the nine correctly classified songs were most similar to a Schwartz song. Interestingly, eight of the thirteen songs incorrectly classified as Brown were most similar to a Brown song. While this suggests a relationship between embedding similarity and classification, it does not fully explain the model's predictions.
 

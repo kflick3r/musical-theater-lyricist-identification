@@ -1,79 +1,6 @@
 <!DOCTYPE html>
 <html>
 <head>
-	<style>
-		@media print {
-			@page {
-				size: letter;
-				margin: 0.75in;
-			}
-		
-			body {
-				font-family: "Times New Roman", serif;
-				font-size: 11pt;
-				line-height: 1.15;
-				color: black;
-			}
-		
-			h1 {
-				font-size: 17pt;
-				margin-top: 0;
-				margin-bottom: 10pt;
-			}
-		
-			h2 {
-				font-size: 13pt;
-				margin-top: 12pt;
-				margin-bottom: 6pt;
-			}
-		
-			h3 {
-				font-size: 11pt;
-				margin-top: 10pt;
-				margin-bottom: 4pt;
-			}
-		
-			h1, h2, h3 {
-				break-after: avoid;
-			}
-		
-			p {
-				margin-top: 0;
-				margin-bottom: 6pt;
-			}
-		
-			ul, ol {
-				margin-top: 4pt;
-				margin-bottom: 6pt;
-			}
-		
-			table {
-				font-size: 10pt;
-				border-collapse: collapse;
-				width: 100%;
-				break-inside: avoid;
-			}
-		
-			th, td {
-				padding: 4px 6px;
-			}
-		
-			img {
-				display: block;
-				max-width: 85%;
-				max-height: 3.2in;
-				object-fit: contain;
-				margin: 8pt auto;
-			}
-		
-			a {
-				color: black;
-				text-decoration: none;
-				overflow-wrap: anywhere;
-			}
-		}
-	</style>
-
 <title>final_report.md</title>
 <meta http-equiv="Content-type" content="text/html;charset=UTF-8">
 
@@ -428,6 +355,89 @@ code {
 </style>
 
 <script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+<style>
+	@media print {
+		@page {
+			size: letter;
+			margin: .95in;
+		}
+
+		body {
+			font-family: "Times New Roman", serif;
+			font-size: 11pt;
+			line-height: 1.15;
+			color: black;
+			padding: 0;
+		}
+
+		h1 {
+			font-size: 17pt;
+			font-weight: bold;
+			margin-top: 0;
+			margin-bottom: 10pt;
+			border-bottom: none;
+		}
+
+		h2 {
+			font-size: 13pt;
+			font-weight: bold;
+			margin-top: 12pt;
+			margin-bottom: 6pt;
+		}
+
+		h3 {
+			font-size: 11pt;
+			font-weight: bold;
+			margin-top: 10pt;
+			margin-bottom: 4pt;
+		}
+
+		h1, h2, h3 {
+			break-after: avoid;
+		}
+
+		p {
+			margin-top: 0;
+			margin-bottom: 6pt;
+		}
+
+		ul, ol {
+			margin-top: 4pt;
+			margin-bottom: 6pt;
+		}
+
+		table {
+			font-size: 10pt;
+			border-collapse: collapse;
+			width: 100%;
+			break-inside: avoid;
+		}
+
+		table th,
+		table td {
+			padding: 4px 6px !important;
+		}
+
+		img {
+			display: block;
+			max-width: 100%;
+			max-height: 6in;
+			object-fit: contain;
+			margin: 8pt auto;
+			break-inside: avoid;
+		}
+
+		a {
+			color: black;
+			text-decoration: underline;
+			overflow-wrap: anywhere;
+		}
+
+		code {
+			color: black !important;
+		}
+	}
+</style>
 </head>
 <body>
   <script>
@@ -443,6 +453,8 @@ code {
 CSPB 4830 – Natural Language Processing<br>
 <em>University of Colorado Boulder</em><br>
 <em>December 1, 2026</em></p>
+<p><strong>Project Repository:</strong> <a href="https://github.com/kflick3r/musical-theater-lyricist-identification">GitHub – Musical Theater Lyricist Identification</a><br>
+(https://github.com/kflick3r/musical-theater-lyricist-identification)</p>
 <h2 id="abstract">Abstract</h2>
 <p>This project explores whether natural language processing techniques can identify musical theater lyricists based on their lyrics and generalize across different musicals. I constructed a dataset of 315 songs from 16 musicals written by four lyricists: Oscar Hammerstein II, Stephen Sondheim, Stephen Schwartz, and Jason Robert Brown. I compared TF-IDF and pretrained BERT embeddings, both using logistic regression, under random song-level and held-out-musical splits. BERT outperformed TF-IDF under both splits, achieving 89.86% accuracy under the random song-level split and 65.22% under the held-out-musical split. However, both approaches experienced a decrease of 24.64 percentage points when tested on unseen musicals. I also examined several misclassified songs and used cosine similarity to explore whether similarities in subject matter and storytelling might help explain BERT's predictions. Overall, the results suggest that identifying a lyricist's writing style is more difficult when the models are tested on songs from unfamiliar musicals.</p>
 <h2 id="1-introduction">1. Introduction</h2>
