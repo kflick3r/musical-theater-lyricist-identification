@@ -5,6 +5,8 @@ CSPB 4830 – Natural Language Processing
 *University of Colorado Boulder*  
 *December 1, 2026*
 
+**Project Repository:** [GitHub – Musical Theater Lyricist Identification](https://github.com/kflick3r/musical-theater-lyricist-identification)
+
 ## Abstract
 
 This project explores whether natural language processing techniques can identify musical theater lyricists based on their lyrics and generalize across different musicals. I constructed a dataset of 315 songs from 16 musicals written by four lyricists: Oscar Hammerstein II, Stephen Sondheim, Stephen Schwartz, and Jason Robert Brown. I compared TF-IDF and pretrained BERT embeddings, both using logistic regression, under random song-level and held-out-musical splits. BERT outperformed TF-IDF under both splits, achieving 89.86% accuracy under the random song-level split and 65.22% under the held-out-musical split. However, both approaches experienced a decrease of 24.64 percentage points when tested on unseen musicals. I also examined several misclassified songs and used cosine similarity to explore whether similarities in subject matter and storytelling might help explain BERT's predictions. Overall, the results suggest that identifying a lyricist's writing style is more difficult when the models are tested on songs from unfamiliar musicals.
