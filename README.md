@@ -113,6 +113,16 @@ Models were evaluated using accuracy, precision, recall, F1-scores, and confusio
 
 These findings suggest that musical-specific characteristics may contribute substantially to classification performance, highlighting the importance of evaluation strategies that account for relationships between documents.
 
+### Qualitative Error Analysis
+
+BERT incorrectly attributed 13 of the 23 songs from Stephen Schwartz's *The Queen of Versailles* to Jason Robert Brown. Drawing on my background in music, I identified similarities between several misclassified songs and Brown's work.
+
+I used cosine similarity to compare my observations with the BERT embeddings. All three Brown songs I initially identified ranked within the top 30% of Brown's training songs for their respective comparisons.
+
+Further comparisons revealed similarities to both lyricists, raising questions about whether the embeddings capture individual writing style or shared themes, emotions, and approaches to storytelling.
+
+The full analysis is documented in the modeling notebook and final project report.
+
 ## Limitations and Future Work
 
 Although the results demonstrate the potential of NLP for musical theater authorship attribution, several limitations remain:
@@ -137,10 +147,12 @@ Future research could explore:
 - Jupyter Notebook
 - pandas
 - NumPy
+- NLTK
 - scikit-learn
 - PyTorch
 - Hugging Face Transformers
 - Matplotlib
+- Seaborn
 
 ## Getting Started
 
@@ -167,6 +179,9 @@ pip install -r requirements.txt
 ```
 
 ### Running the Project
+
+**Note:** The original song lyrics are not included in this repository due to copyright considerations. Full execution of the notebooks requires reconstructing the dataset using the provided inventory CSVs and documented lyric sources. Saved BERT embeddings, notebook outputs,
+and evaluation results are included for reference.
 
 Open the notebooks using Jupyter Notebook or VS Code with the configured Python environment.
 
